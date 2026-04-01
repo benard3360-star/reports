@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batch Prediction</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; }
+        h1 { color: #333; }
+        .upload-area { border: 2px dashed #ccc; padding: 40px; text-align: center; margin: 30px 0; }
+        button { background: #007bff; color: white; padding: 10px 30px; border: none; cursor: pointer; margin-top: 20px; }
+        button:hover { background: #0056b3; }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        .info { background: #e7f3ff; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Single Prediction</a>
+        <a href="/batch">Batch Prediction</a>
+    </nav>
+    
+    <h1>Batch Customer Prediction</h1>
+    
+    <div class="info">
+        <p><strong>Instructions:</strong></p>
+        <ul>
+            <li>Upload a CSV or Excel file containing customer data</li>
+            <li>File must include all required features</li>
+            <li>Results will be downloaded automatically</li>
+        </ul>
+    </div>
+    
+    <form method="POST" action="/batch_predict" enctype="multipart/form-data">
+        <div class="upload-area">
+            <input type="file" name="file" accept=".csv,.xlsx,.xls" required>
+        </div>
+        <button type="submit">Upload and Predict</button>
+    </form>
+</body>
+</html>

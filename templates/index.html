@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Downgrade Prediction</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; }
+        h1 { color: #333; }
+        .form-group { margin: 15px 0; }
+        label { display: inline-block; width: 250px; font-weight: bold; }
+        input, select { padding: 8px; width: 300px; }
+        button { background: #007bff; color: white; padding: 10px 30px; border: none; cursor: pointer; margin-top: 20px; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 5px; }
+        .high-risk { color: red; font-weight: bold; }
+        .low-risk { color: green; font-weight: bold; }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Single Prediction</a>
+        <a href="/batch">Batch Prediction</a>
+    </nav>
+    
+    <h1>Customer Downgrade Risk Prediction</h1>
+    
+    <form method="POST" action="/predict">
+        {% for feature in features %}
+        <div class="form-group">
+            <label>{{ feature.name }}:</label>
+            {% if feature.type == 'categorical' %}
+                <select name="{{ feature.name }}" required>
+                    <option value="">Select...</option>
+                    {% for option in feature.options %}
+                    <option value="{{ option }}">{{ option }}</option>
+                    {% endfor %}
+                </select>
+            {% else %}
+                <input type="number" step="any" name="{{ feature.name }}" required>
+            {% endif %}
+        </div>
+        {% endfor %}
+        
+        <button type="submit">Predict</button>
+    </form>
+    
+    {% if prediction %}
+    <div class="result">
+        <h2>Prediction Result</h2>
+        <p class="{% if prediction == 'Likely to Downgrade' %}high-risk{% else %}low-risk{% endif %}">
+            {{ prediction }}
+        </p>
+        <p>Risk Probability: {{ probability }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
